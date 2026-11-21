@@ -22,7 +22,8 @@ internal static class Program
         builder.UseCommands ((_, extension) =>
         {
             extension.AddCommands([
-                typeof(Games)
+                typeof(Games),
+                typeof(Miscellaneous)
             ]);
         });
         
