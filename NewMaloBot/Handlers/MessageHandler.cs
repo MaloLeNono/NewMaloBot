@@ -16,10 +16,15 @@ public class MessageHandler : IEventHandler<MessageCreatedEventArgs>
         "ty", "tysm", "tyvm", "thx", "thnx", "thnks", "thks",
         "thank", "thankies", "thankss", "thanksss", "tyty",
         "thamk", "thamks", "thamk you", "thnak", "thnaks", "thnak you",
-        "tahnks", "tahnk you", "thakns", "thansk", "thankd", "thnk you", "thabks", "thabk you"
+        "tahnks", "tahnk you", "thakns", "thansk", "thankd", "thnk you", "thabks", "thabk you",
+        "merci", "mrc", "gracias", "obrigado", "obrigada"
     ];
+
+    private static readonly Regex ThankYouRegex = new(
+        @"\b(" + string.Join("|", ThankYouVariations.Select(Regex.Escape)) + @"|t+y+|thx+|than+k+s*)\b",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled
+    );
     
-    private static readonly Regex ThankYouRegex = new(@"\b(" + string.Join("|", ThankYouVariations.Select(Regex.Escape)) + @")\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Lock FihLock = new();
     
     public async Task HandleEventAsync(DiscordClient sender, MessageCreatedEventArgs eventArgs)
