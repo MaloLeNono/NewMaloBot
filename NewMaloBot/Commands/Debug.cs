@@ -3,7 +3,7 @@
 namespace NewMaloBot.Commands;
 
 [Command("debug")]
-public class Debug
+public static class Debug
 {
     private const ulong MaloId = 1078153197258031104;
 

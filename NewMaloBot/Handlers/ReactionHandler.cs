@@ -41,26 +41,18 @@ public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IE
 
             var boardData = JollyBoardData.Load();
 
-            var entry = new JollyBoardEntry
-            {
-                JollyCount = jollyCatCount,
-                OriginalChannelId = message.ChannelId
-            };
-
             DiscordChannel boardChannel = await eventArgs.Guild!.GetChannelAsync(JollyBoardChannelId);
             DiscordEmbed embed = BuildEmbed(sender, message, jollyCatCount);
 
-            if (!boardData.JollyBoardEntries.TryGetValue(message.Id, out JollyBoardEntry? existing))
+            if (!boardData.JollyBoardEntries.TryGetValue(message.Id, out ulong existing))
             {
                 DiscordMessage botMessage = await boardChannel.SendMessageAsync(embed);
-                entry.BotMessageId = botMessage.Id;
-                boardData.JollyBoardEntries.Add(message.Id, entry);
+                boardData.JollyBoardEntries.Add(message.Id, botMessage.Id);
             }
             else
             {
-                DiscordMessage botMessage = await boardChannel.GetMessageAsync(existing.BotMessageId);
+                DiscordMessage botMessage = await boardChannel.GetMessageAsync(existing);
                 await botMessage.ModifyAsync(embed);
-                existing.JollyCount = jollyCatCount;
             }
 
             boardData.Save();
@@ -88,7 +80,7 @@ public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IE
         {
             var boardData = JollyBoardData.Load();
 
-            if (!boardData.JollyBoardEntries.TryGetValue(eventArgs.Message.Id, out JollyBoardEntry? existing))
+            if (!boardData.JollyBoardEntries.TryGetValue(eventArgs.Message.Id, out ulong existing))
             {
                 return;
             }
@@ -102,7 +94,7 @@ public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IE
 
             try
             {
-                DiscordMessage botMessage = await boardChannel.GetMessageAsync(existing.BotMessageId);
+                DiscordMessage botMessage = await boardChannel.GetMessageAsync(existing);
 
                 if (jollyCatCount < JollyBoardThreshold)
                 {
@@ -122,10 +114,6 @@ public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IE
             {
                 boardData.JollyBoardEntries.Remove(eventArgs.Message.Id);
             }
-            else
-            {
-                existing.JollyCount = jollyCatCount;
-            }
 
             boardData.Save();
         }
@@ -143,10 +131,8 @@ public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IE
             IconUrl = message.Author.AvatarUrl
         };
 
-        // ToString() gives "<:name:id>", which Discord renders as the emoji
         string jollyCat = DiscordEmoji.FromGuildEmote(client, JollyCatId).ToString();
 
-        // custom emoji don't render in embed titles, so the count goes in the description
         return new DiscordEmbedBuilder
         {
             Color = DiscordColor.Gold,

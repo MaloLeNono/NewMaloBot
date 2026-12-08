@@ -1,6 +1,9 @@
 ﻿using System.ComponentModel;
 using System.Text;
 using DSharpPlus.Commands;
+using DSharpPlus.Entities;
+using NewMaloBot.Helpers;
+using NewMaloBot.Models;
 
 namespace NewMaloBot.Commands;
 
@@ -69,5 +72,36 @@ public static class Miscellaneous
         string result = outputBuilder.ToString().TrimEnd(' ', '/');
 
         await ctx.RespondAsync("```"  + result  + "```");
+    }
+
+    [Command("fih")]
+    [Description("View the thank you fih leaderboard")]
+    public static async ValueTask FihLeaderboard(CommandContext ctx)
+    {
+        var thankYouFihData = ThankYouFihData.Load();
+
+        if (thankYouFihData.ThankYouFihMap.Count == 0)
+        {
+            await ctx.RespondAsync(EphemeralMessageHelper.Create("No one's been thanked yet. Look at what the world has become."));
+            return;
+        }
+
+        var sortedLeaderboard = thankYouFihData.ThankYouFihMap.OrderByDescending(k => k.Value);
+
+        StringBuilder embedDescriptionBuilder = new();
+
+        foreach ((ulong userId, uint fihCount) in sortedLeaderboard.Take(10))
+        {
+            embedDescriptionBuilder.Append($"<@{userId}>: {fihCount}\n");
+        }
+
+        var embedBuilder = new DiscordEmbedBuilder
+        {
+            Title = "Fih Leaderboard :fish:",
+            Description = embedDescriptionBuilder.ToString(),
+            Color = DiscordColor.Cyan
+        };
+
+        await ctx.RespondAsync(embedBuilder.Build());
     }
 }
