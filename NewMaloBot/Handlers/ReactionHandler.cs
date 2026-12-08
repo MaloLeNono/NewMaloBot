@@ -133,13 +133,22 @@ public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IE
 
         string jollyCat = DiscordEmoji.FromGuildEmote(client, JollyCatId).ToString();
 
-        return new DiscordEmbedBuilder
+        var embedBuilder = new DiscordEmbedBuilder
         {
             Color = DiscordColor.Gold,
             Author = author,
             Description = $"{jollyCat} **{jollyCatCount}**\n\n{message.Content}",
             Title = "Jump to message",
             Url = message.JumpLink.ToString()
-        }.Build();
+        };
+
+        DiscordAttachment? image = message.Attachments.FirstOrDefault(a => a.MediaType?.StartsWith("image/") == true);
+
+        if (image?.Url is not null)
+        {
+            embedBuilder.WithAuthor(image.Url);
+        }
+
+        return embedBuilder.Build();
     }
 }
