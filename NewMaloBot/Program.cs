@@ -1,6 +1,7 @@
 ﻿using DSharpPlus;
 using DSharpPlus.Commands;
 using DSharpPlus.Commands.Processors.SlashCommands;
+using DSharpPlus.Entities;
 using Microsoft.Extensions.DependencyInjection;
 using NewMaloBot.Commands;
 using NewMaloBot.Handlers;
@@ -33,6 +34,7 @@ internal static class Program
         builder.ConfigureEventHandlers(b => b
             .AddEventHandlers<ReactionHandler>(ServiceLifetime.Singleton)
             .AddEventHandlers<MessageHandler>(ServiceLifetime.Singleton)
+            .AddEventHandlers<StatusHandler>(ServiceLifetime.Singleton)
         );
         
         DiscordClient client = builder.Build();
