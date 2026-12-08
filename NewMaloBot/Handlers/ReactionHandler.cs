@@ -146,7 +146,7 @@ public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IE
 
         if (image?.Url is not null)
         {
-            embedBuilder.WithAuthor(image.Url);
+            embedBuilder.WithImageUrl(image.Url);
         }
 
         return embedBuilder.Build();
