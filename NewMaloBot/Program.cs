@@ -25,8 +25,8 @@ internal static class Program
         {
             extension.AddCommands([
                 typeof(Games),
-                typeof(Miscellaneous),
-                typeof(Debug)
+                typeof(Miscellaneous)
+                // typeof(Debug) will readd once it contains commands 
             ]);
         });
 
