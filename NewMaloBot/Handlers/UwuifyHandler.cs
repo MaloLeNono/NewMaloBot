@@ -41,7 +41,6 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
             .WithAllowedMentions(Mentions.None);
 
         await eventArgs.Channel.SendMessageAsync(messageBuilder);
-        await eventArgs.Message.DeleteAsync();
     }
 
     private static string Uwuify(string word)
