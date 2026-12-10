@@ -11,66 +11,17 @@ namespace NewMaloBot.Commands;
 [Command("Misc")]
 public class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
 {
-    private readonly Dictionary<char, string> _morseTable = new()
-    {
-        { 'a', ".-" },
-        { 'b', "-..." },
-        { 'c', "-.-." },
-        { 'd', "-.." },
-        { 'e', "." },
-        { 'f', "..-." },
-        { 'g', "--." },
-        { 'h', "...." },
-        { 'i', ".." },
-        { 'j', ".---" },
-        { 'k', "-.-" },
-        { 'l', ".-.." },
-        { 'm', "--" },
-        { 'n', "-." },
-        { 'o', "---" },
-        { 'p', ".--." },
-        { 'q', "--.-" },
-        { 'r', ".-." },
-        { 's', "..." },
-        { 't', "-" },
-        { 'u', "..-" },
-        { 'v', "...-" },
-        { 'w', ".--" },
-        { 'x', "-..-" },
-        { 'y', "-.--" },
-        { 'z', "--.." },
-        { '0', "-----" },
-        { '1', ".----" },
-        { '2', "..---" },
-        { '3', "...--" },
-        { '4', "....-" },
-        { '5', "....." },
-        { '6', "-...." },
-        { '7', "--..." },
-        { '8', "---.." },
-        { '9', "----." },
-    };
-    
     [Command("morse")]
     [Description("Translate to morse code")]
-    public async ValueTask Morse(CommandContext ctx, [Description("Message to translate")] string message)
+    public static async ValueTask Morse(CommandContext ctx, [Description("Message to translate")] string message)
     {
-        StringBuilder outputBuilder = new();
+        string result = MorseTranslator.Translate(message);
 
-        foreach (var letter in message.ToLowerInvariant())
+        if (string.IsNullOrWhiteSpace(result))
         {
-            if (letter == ' ')
-            {
-                if (outputBuilder.Length > 0 && outputBuilder[^1] != '/')
-                    outputBuilder.Append("/ ");
-            }
-            else if (_morseTable.TryGetValue(letter, out string? morse))
-            {
-                outputBuilder.Append(morse).Append(' ');
-            }
+            await ctx.RespondAsync(EphemeralMessageHelper.Create("Your message contained no translatable characters."));
+            return;
         }
-        
-        string result = outputBuilder.ToString().TrimEnd(' ', '/');
 
         await ctx.RespondAsync("```"  + result  + "```");
     }

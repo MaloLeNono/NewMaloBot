@@ -2,3 +2,5 @@
 .junie/
 NewMaloBot/bin/
 NewMaloBot/obj/
+NewMaloBot.Tests/bin/
+NewMaloBot.Tests/obj/

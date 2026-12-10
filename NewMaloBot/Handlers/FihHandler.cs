@@ -1,30 +1,13 @@
-﻿using System.Text.RegularExpressions;
-using DSharpPlus;
+﻿using DSharpPlus;
 using DSharpPlus.Entities;
 using DSharpPlus.EventArgs;
+using NewMaloBot.Helpers;
 using NewMaloBot.Models;
 
 namespace NewMaloBot.Handlers;
 
 public class FihHandler : IEventHandler<MessageCreatedEventArgs>
 {
-    private static readonly string[] ThankYouVariations =
-    [
-        "thanks", "thank you", "thank u", "thankyou", "thanku",
-        "thanks a lot", "thanks so much", "thank you so much",
-        "many thanks", "much appreciated", "appreciate it", "appreciate you", "cheers",
-        "ty", "tysm", "tyvm", "thx", "thnx", "thnks", "thks",
-        "thank", "thankies", "thankss", "thanksss", "tyty",
-        "thamk", "thamks", "thamk you", "thnak", "thnaks", "thnak you",
-        "tahnks", "tahnk you", "thakns", "thansk", "thankd", "thnk you", "thabks", "thabk you",
-        "merci", "mrc", "gracias", "obrigado", "obrigada"
-    ];
-
-    private static readonly Regex ThankYouRegex = new(
-        @"\b(" + string.Join("|", ThankYouVariations.Select(Regex.Escape)) + @"|t+y+|thx+|than+k+s*)\b",
-        RegexOptions.IgnoreCase | RegexOptions.Compiled
-    );
-    
     private static readonly Lock FihLock = new();
     
     public async Task HandleEventAsync(DiscordClient sender, MessageCreatedEventArgs eventArgs)
@@ -46,7 +29,7 @@ public class FihHandler : IEventHandler<MessageCreatedEventArgs>
             return;
         }
 
-        if (!ThankYouRegex.IsMatch(eventArgs.Message.Content))
+        if (!ThankYouDetector.ContainsThankYou(eventArgs.Message.Content))
         {
             return;
         }
