@@ -24,10 +24,12 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
 
         string uwuifiedMessage = WordRegex.Replace(eventArgs.Message.Content, m => SkipRegex.IsMatch(m.Value) ? m.Value : Uwuify(m.Value));
 
-        if (uwuifiedMessage.Length > 2000)
+        if (uwuifiedMessage.Length > 1997)
         {
-            uwuifiedMessage = uwuifiedMessage[..2000];
+            uwuifiedMessage = uwuifiedMessage[..1997];
         }
+
+        uwuifiedMessage += " :3";
 
         if (string.IsNullOrWhiteSpace(uwuifiedMessage) || uwuifiedMessage == eventArgs.Message.Content)
         {
@@ -35,10 +37,11 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
         }
 
         var messageBuilder = new DiscordMessageBuilder()
-            .WithContent(uwuifiedMessage)
+            .WithContent($"{eventArgs.Author.GlobalName}: {uwuifiedMessage}")
             .WithAllowedMentions(Mentions.None);
 
-        await eventArgs.Message.RespondAsync(messageBuilder);
+        await eventArgs.Channel.SendMessageAsync(messageBuilder);
+        await eventArgs.Message.DeleteAsync();
     }
 
     private static string Uwuify(string word)

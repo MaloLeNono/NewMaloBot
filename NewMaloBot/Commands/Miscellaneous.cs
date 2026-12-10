@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Runtime;
 using System.Text;
 using DSharpPlus.Commands;
 using DSharpPlus.Entities;
@@ -114,5 +115,22 @@ public static class Miscellaneous
         data.Save();
         
         await ctx.RespondAsync(EphemeralMessageHelper.Create("Uwuified user."));
+    }
+    
+    [Command("deuwuify")]
+    [Description("Makes the bot stop humiliating someone")]
+    public static async ValueTask DeuwuifyUser(CommandContext ctx, [Description("The excused victim")] DiscordMember member)
+    {
+        var data = UwuifiedUsersData.Load();
+
+        if (!data.UserIds.Remove(member.Id))
+        {
+            await ctx.RespondAsync(EphemeralMessageHelper.Create("This member is not uwuified."));
+            return;
+        }
+        
+        data.Save();
+        
+        await ctx.RespondAsync(EphemeralMessageHelper.Create("Deuwuified user."));
     }
 }
