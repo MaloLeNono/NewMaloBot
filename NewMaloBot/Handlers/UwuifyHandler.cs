@@ -31,13 +31,13 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
 
         uwuifiedMessage += " :3";
 
-        if (string.IsNullOrWhiteSpace(uwuifiedMessage) || uwuifiedMessage == eventArgs.Message.Content)
+        if (string.IsNullOrWhiteSpace(uwuifiedMessage))
         {
             return;
         }
 
         var messageBuilder = new DiscordMessageBuilder()
-            .WithContent($"{eventArgs.Author.GlobalName}: {uwuifiedMessage}")
+            .WithContent(uwuifiedMessage)
             .WithAllowedMentions(Mentions.None);
 
         await eventArgs.Channel.SendMessageAsync(messageBuilder);
@@ -46,9 +46,12 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
     private static string Uwuify(string word)
     {
         word = Swap(YouRegex, word, "yuw");
+        word = Swap(ThisRegex, word, "dis");
+        word = Swap(ThatRegex, word, "dat");
         word = Swap(TheRegex, word, "da");
         word = Swap(WhatRegex, word, "wut");
         word = Swap(OveRegex, word, "uv");
+        word = Swap(OughRegex, word, "uf");
         word = Swap(LrRegex, word, "w");
         word = word.Replace("!", "~!!");
 
@@ -71,6 +74,15 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
 
     [GeneratedRegex(@"\bwhat\b", RegexOptions.IgnoreCase, "en-CA")]
     private static partial Regex WhatRegex { get; }
+    
+    [GeneratedRegex(@"\bthis\b", RegexOptions.IgnoreCase, "en-CA")]
+    private static partial Regex ThisRegex { get; }
+
+    [GeneratedRegex(@"\bthat\b", RegexOptions.IgnoreCase, "en-CA")]
+    private static partial Regex ThatRegex { get; }
+
+    [GeneratedRegex("(?<!h)ough", RegexOptions.IgnoreCase, "en-CA")]
+    private static partial Regex OughRegex { get; }
 
     [GeneratedRegex("[lr]", RegexOptions.IgnoreCase, "en-CA")]
     private static partial Regex LrRegex { get; }
