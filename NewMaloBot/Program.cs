@@ -5,6 +5,7 @@ using DSharpPlus.Entities;
 using Microsoft.Extensions.DependencyInjection;
 using NewMaloBot.Commands;
 using NewMaloBot.Handlers;
+using NewMaloBot.Services;
 
 namespace NewMaloBot;
 
@@ -37,6 +38,11 @@ internal static class Program
             .AddEventHandlers<StatusHandler>(ServiceLifetime.Singleton)
             .AddEventHandlers<UwuifyHandler>(ServiceLifetime.Singleton)
         );
+
+        builder.ConfigureServices(services =>
+        {
+            services.AddSingleton<UwuifiedUsersService>();
+        });
         
         DiscordClient client = builder.Build();
 

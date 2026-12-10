@@ -1,17 +1,17 @@
 ﻿using System.ComponentModel;
-using System.Runtime;
 using System.Text;
 using DSharpPlus.Commands;
 using DSharpPlus.Entities;
 using NewMaloBot.Helpers;
 using NewMaloBot.Models;
+using NewMaloBot.Services;
 
 namespace NewMaloBot.Commands;
 
 [Command("Misc")]
-public static class Miscellaneous
+public class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
 {
-    private static readonly Dictionary<char, string> MorseTable = new()
+    private readonly Dictionary<char, string> _morseTable = new()
     {
         { 'a', ".-" },
         { 'b', "-..." },
@@ -53,7 +53,7 @@ public static class Miscellaneous
     
     [Command("morse")]
     [Description("Translate to morse code")]
-    public static async ValueTask Morse(CommandContext ctx, [Description("Message to translate")] string message)
+    public async ValueTask Morse(CommandContext ctx, [Description("Message to translate")] string message)
     {
         StringBuilder outputBuilder = new();
 
@@ -64,7 +64,7 @@ public static class Miscellaneous
                 if (outputBuilder.Length > 0 && outputBuilder[^1] != '/')
                     outputBuilder.Append("/ ");
             }
-            else if (MorseTable.TryGetValue(letter, out string? morse))
+            else if (_morseTable.TryGetValue(letter, out string? morse))
             {
                 outputBuilder.Append(morse).Append(' ');
             }
@@ -107,30 +107,28 @@ public static class Miscellaneous
     }
 
     [Command("uwuify")]
-    [Description("Makes the bot humiliate someone")]
-    public static async ValueTask UwuifyUser(CommandContext ctx, [Description("The victim")] DiscordMember member)
+    [Description("Uwuifies you")]
+    public async ValueTask UwuifyUser(CommandContext ctx)
     {
-        var data = UwuifiedUsersData.Load();
-        data.UserIds.Add(member.Id);
-        data.Save();
+        if (!uwuifiedUsers.Add(ctx.User.Id))
+        {
+            await ctx.RespondAsync(EphemeralMessageHelper.Create("You are already uwuified."));
+            return;
+        }
         
-        await ctx.RespondAsync(EphemeralMessageHelper.Create("Uwuified user."));
+        await ctx.RespondAsync(EphemeralMessageHelper.Create("You have been uwuified."));
     }
     
     [Command("deuwuify")]
     [Description("Makes the bot stop humiliating someone")]
-    public static async ValueTask DeuwuifyUser(CommandContext ctx, [Description("The excused victim")] DiscordMember member)
+    public async ValueTask DeuwuifyUser(CommandContext ctx)
     {
-        var data = UwuifiedUsersData.Load();
-
-        if (!data.UserIds.Remove(member.Id))
+        if (!uwuifiedUsers.Remove(ctx.User.Id))
         {
-            await ctx.RespondAsync(EphemeralMessageHelper.Create("This member is not uwuified."));
+            await ctx.RespondAsync(EphemeralMessageHelper.Create("You are not uwuified."));
             return;
         }
         
-        data.Save();
-        
-        await ctx.RespondAsync(EphemeralMessageHelper.Create("Deuwuified user."));
+        await ctx.RespondAsync(EphemeralMessageHelper.Create("You have been deuwuified."));
     }
 }

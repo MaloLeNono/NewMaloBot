@@ -2,11 +2,11 @@
 using DSharpPlus;
 using DSharpPlus.Entities;
 using DSharpPlus.EventArgs;
-using NewMaloBot.Models;
+using NewMaloBot.Services;
 
 namespace NewMaloBot.Handlers;
 
-public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
+public partial class UwuifyHandler(UwuifiedUsersService uwuifiedUsers) : IEventHandler<MessageCreatedEventArgs>
 {
     public async Task HandleEventAsync(DiscordClient sender, MessageCreatedEventArgs eventArgs)
     {
@@ -15,9 +15,7 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
             return;
         }
         
-        var uwuifiedUsersData = UwuifiedUsersData.Load();
-
-        if (!uwuifiedUsersData.UserIds.Contains(eventArgs.Author.Id))
+        if (!uwuifiedUsers.Contains(eventArgs.Author.Id))
         {
             return;
         }
@@ -29,13 +27,13 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
             uwuifiedMessage = uwuifiedMessage[..1997];
         }
 
-        uwuifiedMessage += " :3";
-
         if (string.IsNullOrWhiteSpace(uwuifiedMessage))
         {
             return;
         }
-
+        
+        uwuifiedMessage += " :3";
+        
         var messageBuilder = new DiscordMessageBuilder()
             .WithContent(uwuifiedMessage)
             .WithAllowedMentions(Mentions.None);
