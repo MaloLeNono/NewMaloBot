@@ -32,9 +32,10 @@ internal static class Program
         });
 
         builder.ConfigureEventHandlers(b => b
-            .AddEventHandlers<ReactionHandler>(ServiceLifetime.Singleton)
-            .AddEventHandlers<MessageHandler>(ServiceLifetime.Singleton)
+            .AddEventHandlers<JollyBoardHandler>(ServiceLifetime.Singleton)
+            .AddEventHandlers<FihHandler>(ServiceLifetime.Singleton)
             .AddEventHandlers<StatusHandler>(ServiceLifetime.Singleton)
+            .AddEventHandlers<UwuifyHandler>(ServiceLifetime.Singleton)
         );
         
         DiscordClient client = builder.Build();

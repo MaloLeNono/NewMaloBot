@@ -6,7 +6,7 @@ using NewMaloBot.Models;
 
 namespace NewMaloBot.Handlers;
 
-public class MessageHandler : IEventHandler<MessageCreatedEventArgs>
+public class FihHandler : IEventHandler<MessageCreatedEventArgs>
 {
     private static readonly string[] ThankYouVariations =
     [

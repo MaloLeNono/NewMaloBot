@@ -6,7 +6,7 @@ using NewMaloBot.Models;
 
 namespace NewMaloBot.Handlers;
 
-public class ReactionHandler :  IEventHandler<MessageReactionAddedEventArgs>, IEventHandler<MessageReactionRemovedEventArgs>
+public class JollyBoardHandler :  IEventHandler<MessageReactionAddedEventArgs>, IEventHandler<MessageReactionRemovedEventArgs>
 {
     private const ulong JollyCatId = 1572035337083949126;
     private const int JollyBoardThreshold = 3;
