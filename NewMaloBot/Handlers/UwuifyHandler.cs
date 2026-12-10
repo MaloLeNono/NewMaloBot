@@ -40,7 +40,7 @@ public partial class UwuifyHandler : IEventHandler<MessageCreatedEventArgs>
             .WithContent(uwuifiedMessage)
             .WithAllowedMentions(Mentions.None);
 
-        await eventArgs.Channel.SendMessageAsync(messageBuilder);
+        await eventArgs.Message.RespondAsync(messageBuilder);
     }
 
     private static string Uwuify(string word)
