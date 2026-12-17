@@ -97,6 +97,6 @@ public partial class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
         await ctx.RespondAsync($"No, {message} is NOT Malo's name :rage:");
     }
 
-    [GeneratedRegex(@"[Mm]\w*(?: \w+)*", RegexOptions.Compiled)]
+    [GeneratedRegex(@"^[Mm]\w*(?: \w+)*\z")]
     private static partial Regex MaloNameRegex { get; }
 }
