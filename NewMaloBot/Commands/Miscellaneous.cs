@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Text;
+using System.Text.RegularExpressions;
 using DSharpPlus.Commands;
 using DSharpPlus.Entities;
 using NewMaloBot.Helpers;
@@ -9,7 +10,7 @@ using NewMaloBot.Services;
 namespace NewMaloBot.Commands;
 
 [Command("Misc")]
-public class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
+public partial class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
 {
     [Command("morse")]
     [Description("Translate to morse code")]
@@ -82,4 +83,20 @@ public class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
         
         await ctx.RespondAsync(EphemeralMessageHelper.Create("You have been deuwuified."));
     }
+
+    [Command("ismalo")]
+    [Description("Check if this word or sentence is malo's name")]
+    public static async ValueTask IsMalo(CommandContext ctx, [Description("Word or sentence to check")] string message)
+    {
+        if (MaloNameRegex.IsMatch(message))
+        {
+            await ctx.RespondAsync($"Yes, {message} is Malo's name!");
+            return;
+        }
+
+        await ctx.RespondAsync($"No, {message} is NOT Malo's name :rage:");
+    }
+
+    [GeneratedRegex(@"[Mm]\w*(?: \w+)*", RegexOptions.Compiled)]
+    private static partial Regex MaloNameRegex { get; }
 }
