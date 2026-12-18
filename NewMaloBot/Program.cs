@@ -38,6 +38,7 @@ internal static class Program
             .AddEventHandlers<FihHandler>(ServiceLifetime.Singleton)
             .AddEventHandlers<StatusHandler>(ServiceLifetime.Singleton)
             .AddEventHandlers<UwuifyHandler>(ServiceLifetime.Singleton)
+            .AddEventHandlers<WelcomeHandler>(ServiceLifetime.Singleton)
         );
 
         builder.ConfigureServices(services =>
