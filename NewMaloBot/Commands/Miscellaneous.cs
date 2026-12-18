@@ -95,20 +95,9 @@ public partial class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
             : $"No, {message} is NOT Malo's name :rage:";
 
         if (response.Length > 2000)
-        {
-            if (isMatch)
-            {
-                await ctx.RespondAsync( "That is Malo's name but if I were to say that name along with what I'd usually say then the message wouldn't send because it would be too long");
-            }
-            else
-            {
-                await ctx.RespondAsync( "That is NOT Malo's name and the name you said was way too long so I had to say this message instead because you wanted to send a long ass message");
-            }
-
-            return;
-        }
+            response = response[..1997] + "...";
         
-        await ctx.RespondAsync($"No, {response} is NOT Malo's name :rage:");
+        await ctx.RespondAsync($"{response}");
     }
 
     [GeneratedRegex(@"^[Mm]\w*(?: \w+)*\z")]
