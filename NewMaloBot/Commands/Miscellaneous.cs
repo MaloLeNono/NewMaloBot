@@ -16,12 +16,19 @@ public partial class Miscellaneous(UwuifiedUsersService uwuifiedUsers)
     [Description("Translate to morse code")]
     public static async ValueTask Morse(CommandContext ctx, [Description("Message to translate")] string message)
     {
+        const int maxLength = 2000 - 6;
+        
         string result = MorseTranslator.Translate(message);
 
         if (string.IsNullOrWhiteSpace(result))
         {
             await ctx.RespondAsync(EphemeralMessageHelper.Create("Your message contained no translatable characters."));
             return;
+        }
+
+        if (result.Length > maxLength)
+        {
+            result = result[..maxLength];
         }
 
         await ctx.RespondAsync("```"  + result  + "```");
