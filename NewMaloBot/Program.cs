@@ -1,7 +1,6 @@
 ﻿using DSharpPlus;
 using DSharpPlus.Commands;
 using DSharpPlus.Commands.Processors.SlashCommands;
-using DSharpPlus.Entities;
 using Microsoft.Extensions.DependencyInjection;
 using NewMaloBot.Commands;
 using NewMaloBot.Handlers;
@@ -49,6 +48,6 @@ internal static class Program
         DiscordClient client = builder.Build();
 
         await client.ConnectAsync();
-        await Task.Delay(-1);
+        await ConnectionChecker.RunAsync(client, TimeSpan.FromMinutes(2), TimeSpan.FromSeconds(2));
     }
 }
