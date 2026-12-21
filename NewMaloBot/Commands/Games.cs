@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using DSharpPlus.Commands;
+using DSharpPlus.Commands.ArgumentModifiers;
 using DSharpPlus.Entities;
 using NewMaloBot.Helpers;
 
@@ -65,7 +66,7 @@ public static class Games
 
     [Command("dice")]
     [Description("Rolls a dice")]
-    public static async ValueTask DiceRoll(CommandContext ctx, [Description("Dice sides")] int sides)
+    public static async ValueTask DiceRoll(CommandContext ctx, [Description("Dice sides"), MinMaxValue(1, int.MaxValue - 1)] int sides)
     {
         if (sides is < 1 or int.MaxValue)
         {
