@@ -35,15 +35,17 @@ public static class Games
 
     [Command("8ball")]
     [Description("Play 8 ball")]
-    public static async ValueTask EightBall(CommandContext ctx, [Description("What would you like to ask?")] string question)
+    public static async ValueTask EightBall(CommandContext ctx, [Description("What would you like to ask?"), MinMaxLength(1, 2000)] string question)
     {
         int randomIndex = Random.Shared.Next(EightBallAnswers.Length);
         string answer = EightBallAnswers[randomIndex];
-
+        string description = $"Your question: {question}\nAnswer: {answer}";
+        description = description[..Math.Min(description.Length, 2000)];
+        
         var embedBuilder = new DiscordEmbedBuilder()
             .WithColor(DiscordColor.Purple)
             .WithTitle("8 ball :8ball:")
-            .WithDescription($"Your question: {question}\nAnswer: {answer}");
+            .WithDescription(description);
 
         await ctx.RespondAsync(embedBuilder.Build());
     }
